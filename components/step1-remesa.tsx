@@ -36,7 +36,7 @@ const COUNTRY_CODES: Record<Country, string> = {
 
 export default function Step1Remesa({ data, onNext }: Step1RemesaProps) {
   const [country, setCountry] = useState<Country>(data.country)
-  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("cash") // Updated default deliveryMethod from "wallet" to "cash"
+  const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>(data.deliveryMethod)
   const [localAmount, setLocalAmount] = useState(data.localAmount > 0 ? data.localAmount.toString() : "")
   const [targetAmount, setTargetAmount] = useState(data.usdtAmount > 0 ? data.usdtAmount.toString() : "")
   const targetInputRef = useRef<HTMLInputElement>(null)
